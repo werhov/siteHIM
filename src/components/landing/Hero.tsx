@@ -78,7 +78,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="relative"
+          className="relative flex flex-col"
         >
           <div className="absolute -inset-8 bg-gradient-to-br from-primary/30 to-transparent blur-3xl -z-10" />
           <div className="relative rounded-3xl overflow-hidden bg-surface-muted shadow-[var(--shadow-elevated)]">
@@ -87,12 +87,31 @@ export function Hero() {
               alt="Премиальный автомобиль с оборудованием для химчистки"
               width={1280}
               height={960}
-              className="w-full h-auto"
+              className="w-full h-auto object-cover max-h-[300px] sm:max-h-[400px] lg:max-h-none"
             />
           </div>
 
-          <div className="absolute -bottom-6 -left-6 bg-background rounded-2xl p-5 shadow-[var(--shadow-elevated)] border border-border/60 hidden md:block">
+          {/* Desktop: absolute positioned */}
+          <div className="absolute -bottom-6 -left-6 bg-background rounded-2xl p-5 shadow-[var(--shadow-elevated)] border border-border/60 hidden lg:block">
             <div className="flex items-center gap-3">
+              <div className="flex -space-x-2">
+                {[1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="w-9 h-9 rounded-full border-2 border-background bg-gradient-to-br from-muted to-accent"
+                  />
+                ))}
+              </div>
+              <div>
+                <div className="text-2xl font-bold font-display">2 400+</div>
+                <div className="text-xs text-muted-foreground">довольных клиентов</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile/Tablet: inline below image */}
+          <div className="mt-4 bg-background rounded-2xl p-4 shadow-[var(--shadow-elevated)] border border-border/60 lg:hidden">
+            <div className="flex items-center justify-center gap-3">
               <div className="flex -space-x-2">
                 {[1, 2, 3].map((i) => (
                   <div
